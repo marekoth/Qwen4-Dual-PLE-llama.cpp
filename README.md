@@ -3,7 +3,7 @@
 > **Fork Notice:** This fork of [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) (`b13121`) adds **K/V-Decoupled Dual-PLE** support to `qwen4exp` (`Qwen4-35B-A3B`): lazy `mmap` (`MADV_RANDOM`) lookup of the Qwen 3.8 20M-prime `Q8_0` table, `DPM1` / `DPS2` `.bin` / `.safetensors` SwiGLU-4096 aligner support, and `W_v` cosine gating (`DUAL_PLE_WV_COS_GATE=1`).
 >
 > - **Prebuilt Release:** [dual-ple-v1.0](https://github.com/marekoth/Qwen4-Dual-PLE-llama.cpp/releases/tag/dual-ple-v1.0) (`llama-cpp-dual-ple-linux-x64-cuda13.tar.gz`)
-> - **Hugging Face Model & Aligner:** [turtle0001/Qwen4-35B-A3B-Dual-PLE-NVFP4](https://huggingface.co/turtle0001/Qwen4-35B-A3B-Dual-PLE-NVFP4)
+> - **Hugging Face Model & Aligner:** [turtle0001/Qwen4-35B-A3B-Dual-PLE](https://huggingface.co/turtle0001/Qwen4-35B-A3B-Dual-PLE)
 
 ### Dual-PLE Requirements & Usage
 - **OS / GPU:** Linux x86-64, CUDA 13 (`libggml-cuda.so` compiled for `ARCHS=860,890,900,1000,1200` — RTX 30/40/50 series).
