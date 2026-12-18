@@ -8,21 +8,21 @@
 ### Dual-PLE Requirements & Usage
 - **OS / GPU:** Linux x86-64, CUDA 13 (`libggml-cuda.so` compiled for `ARCHS=860,890,900,1000,1200` — RTX 30/40/50 series).
 - **Required Files:**
-  1. Stock `Qwen4-35B-A3B` GGUF shards (`00001-of-00002.gguf` + `00002-of-00002.gguf`)
-  2. `qwen4-ple-graft-00002-of-00002.gguf` (40.53 GiB `Q8_0` secondary PLE table, read via lazy `mmap`)
-  3. `dual_ple_swiglu_15m_v3_s100.bin` or `dual_ple_swiglu_15m_v3_s100.safetensors`
+  - Stock `Qwen4-35B-A3B` GGUF (any quant, e.g. `Q4_K_M`, `IQ4_XS`, `Q8_0`)
+  - `qwen4-ple-graft-00002-of-00002.gguf` (40.53 GiB `Q8_0` — projected Qwen 3.8 Flash Next N-gram PLE table, read via lazy `mmap`)
+  - `dual_ple_swiglu_15m_v3_s100.bin` or `dual_ple_swiglu_15m_v3_s100.safetensors`
 - **16 GB VRAM Recommended Flags:**
 
 ```bash
 export LD_LIBRARY_PATH=.:$LD_LIBRARY_PATH
-export DUAL_PLE_GGUF=/path/to/qwen4-ple-graft-00002-of-00002.gguf
+export DUAL_PLE_GGUF=/path/to/qwen4-ple-graft-00002-of-00002.gguf   # Qwen3.8-Flash-Next N-gram PLE table (Q8_0)
 export DUAL_PLE_MLP=/path/to/dual_ple_swiglu_15m_v3_s100.safetensors
 export DUAL_PLE_ALPHA_V=0.75
 export DUAL_PLE_WV_COS_GATE=1
 export DUAL_PLE_COS_MIN=0.35
 
 ./llama-server \
-  -m /path/to/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf \
+  -m /path/to/Qwen4-35B-A3B.gguf \
   -ngl 99 -ctk q8_0 -ctv q8_0 -fa on --lazy-mode on \
   -ot 'per_layer_token_embd=CPU,blk\.[2-3][0-9]\.ffn_.*_exps\.=CPU'
 ```
